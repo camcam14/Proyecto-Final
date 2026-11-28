@@ -38,7 +38,7 @@ double monteCarlo(double limInf, double limSup, long long numale, double (func)(
     suma += funcEvaluada;
   }
     
-  double aproximacion = std::pow(limSup - limInf, 5) * (suma / numale);
+  double aproximacion = ((limSup - limInf) * (limSup - limInf) * (limSup - limInf) * (limSup - limInf) * (limSup - limInf)) * (suma / numale);
 
     return aproximacion;
 }
