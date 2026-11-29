@@ -4,6 +4,14 @@
 #include <random>
 #include <mpi.h>
 
+/**
+ * @brief Evalúa la función que se va a integrar en cinco dimensiones
+ *
+ * @param varInd Es un vector que tiene las variables independientes 
+ *
+ * @return El resultado evaluado de la función que se va a integrar
+ */
+
 double funcInt(std::vector<double> varInd) {
   double sumaint = 0.0;
   std::vector<double> a = {1.0, 0.5, 0.2, 0.2, 0.2};
@@ -20,6 +28,17 @@ double funcInt(std::vector<double> varInd) {
 
   return std::exp(sumaint);
 }
+
+/**
+ * @brief Implementa el método de Monte Carlo de punto medio para aproximar la integral multidimensional mediante el uso de paralelización con MPI.
+ *
+ * @param limInf Es el límite inferior de la integral
+ * @param limSup Es el límite superior de la integral
+ * @param numale Es la cantidad de números pseudoaleatorios
+ * @param func Es un puntero que apunta a la función en la que se definió lo que se va a integrar
+ * @return Es el resultado de la aproximación de la integral
+ */
+
 
 double monteCarlo(double limInf, double limSup, int numale,
                  double (*func)(std::vector<double>), int rank, int size) {
@@ -74,6 +93,12 @@ double monteCarlo(double limInf, double limSup, int numale,
 
   return aproximacion;
 }
+
+/**
+ * @brief Llama a la función que implementa Monte Carlo de punto medio e imprime el resultado de la aproximación
+ *
+ * @return Devuelve 0 si funciona bien
+ */
 
 int main(int argc, char* argv[]) {
 
