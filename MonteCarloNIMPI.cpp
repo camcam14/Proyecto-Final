@@ -30,12 +30,14 @@ double funcInt(std::vector<double> varInd) {
 }
 
 /**
- * @brief Implementa el método de Monte Carlo de punto medio para aproximar la integral multidimensional mediante el uso de paralelización con MPI.
+ * @brief Implementa el método de Monte Carlo de punto medio para aproximar la integral multidimensional mediante el uso de paralelización con MPI. Distribuye las muestras entre los procesos disponibles, realiza las evaluaciones locales y combina los resultados parciales para obtener la aproximación final de la integral.
  *
  * @param limInf Es el límite inferior de la integral
  * @param limSup Es el límite superior de la integral
  * @param numale Es la cantidad de números pseudoaleatorios
  * @param func Es un puntero que apunta a la función en la que se definió lo que se va a integrar
+ * @param rank Es el identificador del proceso actual
+ * size es la cantidad total de procesos disponibles
  * @return Es el resultado de la aproximación de la integral
  */
 
@@ -95,10 +97,14 @@ double monteCarlo(double limInf, double limSup, int numale,
 }
 
 /**
- * @brief Llama a la función que implementa Monte Carlo de punto medio e imprime el resultado de la aproximación
+ * @brief Función principal del programa que nicializa el entorno MPI. Obtiene el identificador y la cantidad de procesos, ejecuta el método de Monte Carlo y finaliza el entorno MPI.
  *
- * @return Devuelve 0 si funciona bien
+ * @param argc Cantidad de argumentos recibidos por el programa
+ * @param argv Arreglo de argumentos recibidos por el programa
+ *
+ * @return Devuelve 0 si el programa finaliza correctamente
  */
+
 
 int main(int argc, char* argv[]) {
 
