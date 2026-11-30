@@ -56,7 +56,7 @@ double inicio = omp_get_wtime();
   }
  
 int main() {
-  double resultado = monteCarlo(0.0, 1.0, 100000, funcInt);
+  double resultado = monteCarlo(0.0, 1.0, 100000000, funcInt);
   
   std::cout << "El resultado de la integral es: " << resultado << std::endl;
 
