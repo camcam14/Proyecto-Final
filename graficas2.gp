@@ -21,7 +21,7 @@ set xlabel "Número de Hilos" font "Arial,11"
 set ylabel "Speedup (S = T_1 / T_N)" font "Arial,11"
 set key left top box linetype 1 linecolor rgb "#DDDDDD" opaque
 
-plot "datos.dat" using 1:(T1/$2) \
+plot "datos2.dat" using 1:(T1/$2) \
         with linespoints pointtype 7 pointsize 1.2 linewidth 2.2 linecolor rgb "#1E88E5" \
         title "Speedup empírico", \
      x with lines dashtype 2 linewidth 2.0 linecolor rgb "#D81B60" \
@@ -35,7 +35,7 @@ set ylabel "Eficiencia (E = S / N)" font "Arial,11"
 set yrange [0:1.4]
 set key right top box linetype 1 linecolor rgb "#DDDDDD" opaque
 
-plot "datos.dat" using 1:(T1/($2*$1)) \
+plot "datos2.dat" using 1:(T1/($2*$1)) \
         with linespoints pointtype 5 pointsize 1.2 linewidth 2.2 linecolor rgb "#1B7837" \
         title "Eficiencia empírica", \
      1.0 with lines dashtype 2 linewidth 2.0 linecolor rgb "#D81B60" \
