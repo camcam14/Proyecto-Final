@@ -4,7 +4,6 @@ set terminal pdfcairo enhanced color size 22cm,10cm font "Arial,11"
 set encoding utf8
 set output "escalabilidad2.pdf"
 
-# Cuadricula punteada suave, bordes y margenes limpios
 set grid linetype 3 linewidth 0.8 linecolor rgb "#CCCCCC"
 set border linewidth 1.0 linecolor rgb "#333333"
 set xtics nomirror 1,1,12
@@ -15,7 +14,7 @@ set rmargin 3
 
 set multiplot layout 1,2 spacing 0.10,0.12
 
-# --- Grafica izquierda: Aceleracion (Speedup) ---
+
 set title "Aceleración (Speedup) vs Hilos" font "Arial,13"
 set xlabel "Número de Hilos" font "Arial,11"
 set ylabel "Speedup (S = T_1 / T_N)" font "Arial,11"
@@ -27,7 +26,7 @@ plot "datos2.dat" using 1:(T1/$2) \
      x with lines dashtype 2 linewidth 2.0 linecolor rgb "#D81B60" \
         title "Speedup ideal"
 
-# --- Grafica derecha: Eficiencia ---
+
 unset yrange
 set title "Eficiencia vs Hilos" font "Arial,13"
 set xlabel "Número de Hilos" font "Arial,11"
