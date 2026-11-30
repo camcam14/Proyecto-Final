@@ -2,10 +2,10 @@ var indexSectionsWithContent =
 {
   0: "cdefgilmnpr",
   1: "g",
-  2: "egmr",
+  2: "egimr",
   3: "fm",
   4: "cdelnr",
-  5: "fip"
+  5: "cdfimp"
 };
 
 var indexSectionNames =

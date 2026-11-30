@@ -115,7 +115,9 @@ Include dependency graph for MonteCarloNIMPI.cpp:</div>
 <area shape="poly" title=" " alt="" coords="259,31,366,76,360,76,258,36"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="MonteCarloNIMPI_8cpp_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a733d099da991d07d11db5198ae9763cb" id="r_a733d099da991d07d11db5198ae9763cb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a733d099da991d07d11db5198ae9763cb">funcInt</a> (std::vector&lt; double &gt; varInd)</td></tr>
@@ -150,6 +152,24 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>El resultado evaluado de la función que se va a integrar </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="MonteCarloNIMPI_8cpp_source.html#l00015">15</a> of file <a class="el" href="MonteCarloNIMPI_8cpp_source.html">MonteCarloNIMPI.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   15</span>                                         {</div>
+<div class="line"><span class="lineno">   16</span>  <span class="keywordtype">double</span> sumaint = 0.0;</div>
+<div class="line"><span class="lineno">   17</span>  std::vector&lt;double&gt; a = {1.0, 0.5, 0.2, 0.2, 0.2};</div>
+<div class="line"><span class="lineno">   18</span> </div>
+<div class="line"><span class="lineno">   19</span>  <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i = 0; i &lt; 5; ++i) {</div>
+<div class="line"><span class="lineno">   20</span>    <span class="keywordtype">double</span> sumaint2 = 0.0;</div>
+<div class="line"><span class="lineno">   21</span>    <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j = 0; j &lt; 5; ++j) {</div>
+<div class="line"><span class="lineno">   22</span>      <span class="keywordflow">if</span>(j != i) {</div>
+<div class="line"><span class="lineno">   23</span>        sumaint2 += varInd[j];</div>
+<div class="line"><span class="lineno">   24</span>      }</div>
+<div class="line"><span class="lineno">   25</span>    }</div>
+<div class="line"><span class="lineno">   26</span>    sumaint += 0.5 * a[i] * (varInd[i] * varInd[i]) * (2.0 + std::sin(sumaint2));</div>
+<div class="line"><span class="lineno">   27</span>  }</div>
+<div class="line"><span class="lineno">   28</span> </div>
+<div class="line"><span class="lineno">   29</span>  <span class="keywordflow">return</span> std::exp(sumaint);</div>
+<div class="line"><span class="lineno">   30</span>}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a0ddf1224851353fc92bfbff6f499fa97" name="a0ddf1224851353fc92bfbff6f499fa97"></a>
@@ -181,6 +201,24 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Devuelve 0 si el programa finaliza correctamente </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="MonteCarloNIMPI_8cpp_source.html#l00108">108</a> of file <a class="el" href="MonteCarloNIMPI_8cpp_source.html">MonteCarloNIMPI.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  108</span>                                 {</div>
+<div class="line"><span class="lineno">  109</span> </div>
+<div class="line"><span class="lineno">  110</span>  MPI_Init(&amp;argc, &amp;argv);</div>
+<div class="line"><span class="lineno">  111</span> </div>
+<div class="line"><span class="lineno">  112</span>  <span class="keywordtype">int</span> rank, size;</div>
+<div class="line"><span class="lineno">  113</span>  MPI_Comm_rank(MPI_COMM_WORLD, &amp;rank);</div>
+<div class="line"><span class="lineno">  114</span>  MPI_Comm_size(MPI_COMM_WORLD, &amp;size);</div>
+<div class="line"><span class="lineno">  115</span> </div>
+<div class="line"><span class="lineno">  116</span>  <span class="keywordtype">double</span> resultado = <a class="code hl_function" href="#a3f1095bff466cecc34c94ffd201ff8ea">monteCarlo</a>(0.0, 1.0, 100000, <a class="code hl_function" href="MonteCarloNI_8cpp.html#a733d099da991d07d11db5198ae9763cb">funcInt</a>, rank, size);</div>
+<div class="line"><span class="lineno">  117</span> </div>
+<div class="line"><span class="lineno">  118</span>  MPI_Finalize();</div>
+<div class="line"><span class="lineno">  119</span> </div>
+<div class="line"><span class="lineno">  120</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  121</span>}</div>
+<div class="ttc" id="aMonteCarloNIMPI_8cpp_html_a3f1095bff466cecc34c94ffd201ff8ea"><div class="ttname"><a href="#a3f1095bff466cecc34c94ffd201ff8ea">monteCarlo</a></div><div class="ttdeci">double monteCarlo(double limInf, double limSup, int numale, double(*func)(std::vector&lt; double &gt;), int rank, int size)</div><div class="ttdoc">Implementa el método de Monte Carlo de punto medio para aproximar la integral multidimensional median...</div><div class="ttdef"><b>Definition</b> <a href="MonteCarloNIMPI_8cpp_source.html#l00045">MonteCarloNIMPI.cpp:45</a></div></div>
+<div class="ttc" id="aMonteCarloNI_8cpp_html_a733d099da991d07d11db5198ae9763cb"><div class="ttname"><a href="MonteCarloNI_8cpp.html#a733d099da991d07d11db5198ae9763cb">funcInt</a></div><div class="ttdeci">double funcInt(std::vector&lt; double &gt; varInd)</div><div class="ttdoc">Evalúa la función que se va a integrar en cinco dimensiones.</div><div class="ttdef"><b>Definition</b> <a href="MonteCarloNI_8cpp_source.html#l00014">MonteCarloNI.cpp:14</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a3f1095bff466cecc34c94ffd201ff8ea" name="a3f1095bff466cecc34c94ffd201ff8ea"></a>
@@ -236,6 +274,60 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Es el resultado de la aproximación de la integral </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="MonteCarloNIMPI_8cpp_source.html#l00045">45</a> of file <a class="el" href="MonteCarloNIMPI_8cpp_source.html">MonteCarloNIMPI.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   45</span>                                                                                                                   {</div>
+<div class="line"><span class="lineno">   46</span> </div>
+<div class="line"><span class="lineno">   47</span>  <span class="keywordtype">double</span> suma = 0.0;</div>
+<div class="line"><span class="lineno">   48</span>  <span class="keywordtype">int</span> numaleLocal = numale / size;</div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>  <span class="keywordflow">if</span>(rank &lt; numale % size) {</div>
+<div class="line"><span class="lineno">   51</span>    numaleLocal++;</div>
+<div class="line"><span class="lineno">   52</span>  }</div>
+<div class="line"><span class="lineno">   53</span> </div>
+<div class="line"><span class="lineno">   54</span>  std::random_device rd;</div>
+<div class="line"><span class="lineno">   55</span>  std::mt19937 mt(rd() + rank);</div>
+<div class="line"><span class="lineno">   56</span>  std::uniform_real_distribution&lt;double&gt; dist(limInf, limSup);</div>
+<div class="line"><span class="lineno">   57</span> </div>
+<div class="line"><span class="lineno">   58</span>  std::vector&lt;double&gt; varInd(5);</div>
+<div class="line"><span class="lineno">   59</span> </div>
+<div class="line"><span class="lineno">   60</span>  MPI_Barrier(MPI_COMM_WORLD);</div>
+<div class="line"><span class="lineno">   61</span>  <span class="keywordtype">double</span> inicio = MPI_Wtime();</div>
+<div class="line"><span class="lineno">   62</span> </div>
+<div class="line"><span class="lineno">   63</span>  <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i = 0; i &lt; numaleLocal; ++i) {</div>
+<div class="line"><span class="lineno">   64</span>    varInd[0] = dist(mt);</div>
+<div class="line"><span class="lineno">   65</span>    varInd[1] = dist(mt);</div>
+<div class="line"><span class="lineno">   66</span>    varInd[2] = dist(mt);</div>
+<div class="line"><span class="lineno">   67</span>    varInd[3] = dist(mt);</div>
+<div class="line"><span class="lineno">   68</span>    varInd[4] = dist(mt);</div>
+<div class="line"><span class="lineno">   69</span> </div>
+<div class="line"><span class="lineno">   70</span>    <span class="keywordtype">double</span> funcEvaluada = func(varInd);</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>    suma += funcEvaluada;</div>
+<div class="line"><span class="lineno">   73</span>  }</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>  <span class="keywordtype">double</span> sumaTotal = 0.0;</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>  MPI_Reduce(&amp;suma, &amp;sumaTotal, 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);</div>
+<div class="line"><span class="lineno">   78</span> </div>
+<div class="line"><span class="lineno">   79</span>  <span class="keywordtype">double</span> <span class="keyword">final</span> = MPI_Wtime();</div>
+<div class="line"><span class="lineno">   80</span>  <span class="keywordtype">double</span> tiempoLocal = <span class="keyword">final</span> - inicio;</div>
+<div class="line"><span class="lineno">   81</span>  <span class="keywordtype">double</span> tiempoTotal = 0.0;</div>
+<div class="line"><span class="lineno">   82</span> </div>
+<div class="line"><span class="lineno">   83</span>  MPI_Reduce(&amp;tiempoLocal, &amp;tiempoTotal, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);</div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>  <span class="keywordtype">double</span> aproximacion = (limSup - limInf) * (limSup - limInf) *</div>
+<div class="line"><span class="lineno">   86</span>                        (limSup - limInf) * (limSup - limInf) *</div>
+<div class="line"><span class="lineno">   87</span>                        (limSup - limInf) * (sumaTotal / numale);</div>
+<div class="line"><span class="lineno">   88</span> </div>
+<div class="line"><span class="lineno">   89</span>  <span class="keywordflow">if</span>(rank == 0) {</div>
+<div class="line"><span class="lineno">   90</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;El resultado de la integral es: &quot;</span> &lt;&lt; aproximacion &lt;&lt; std::endl;</div>
+<div class="line"><span class="lineno">   91</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Numero de procesos: &quot;</span> &lt;&lt; size &lt;&lt; std::endl;</div>
+<div class="line"><span class="lineno">   92</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Tiempo de ejecucion: &quot;</span> &lt;&lt; tiempoTotal &lt;&lt; <span class="stringliteral">&quot; segundos&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><span class="lineno">   93</span>  }</div>
+<div class="line"><span class="lineno">   94</span> </div>
+<div class="line"><span class="lineno">   95</span>  <span class="keywordflow">return</span> aproximacion;</div>
+<div class="line"><span class="lineno">   96</span>}</div>
+</div><!-- fragment -->
 </div>
 </div>
 </div><!-- contents -->

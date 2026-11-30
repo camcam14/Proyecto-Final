@@ -115,7 +115,9 @@ Include dependency graph for MonteCarloNIOMP.cpp:</div>
 <area shape="poly" title=" " alt="" coords="259,31,365,75,360,76,258,36"/>
 </map>
 </div>
-</div><table class="memberdecls">
+</div>
+<p><a href="MonteCarloNIOMP_8cpp_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a733d099da991d07d11db5198ae9763cb" id="r_a733d099da991d07d11db5198ae9763cb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a733d099da991d07d11db5198ae9763cb">funcInt</a> (std::vector&lt; double &gt; varInd)</td></tr>
@@ -150,6 +152,24 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>El resultado evaluado de la función que se va a integrar </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="MonteCarloNIOMP_8cpp_source.html#l00015">15</a> of file <a class="el" href="MonteCarloNIOMP_8cpp_source.html">MonteCarloNIOMP.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   15</span>                                         {</div>
+<div class="line"><span class="lineno">   16</span>  <span class="keywordtype">double</span> sumaint = 0.0;</div>
+<div class="line"><span class="lineno">   17</span>  std::vector&lt;double&gt; a = {1.0, 0.5,0.2,0.2,0.2};</div>
+<div class="line"><span class="lineno">   18</span> </div>
+<div class="line"><span class="lineno">   19</span>  <span class="keywordflow">for</span>(<span class="keywordtype">int</span> i = 0; i &lt; 5; ++i) {</div>
+<div class="line"><span class="lineno">   20</span>    <span class="keywordtype">double</span> sumaint2 = 0.0;</div>
+<div class="line"><span class="lineno">   21</span>    <span class="keywordflow">for</span>(<span class="keywordtype">int</span> j = 0; j &lt; 5; ++j) {</div>
+<div class="line"><span class="lineno">   22</span>      <span class="keywordflow">if</span>(j != i){</div>
+<div class="line"><span class="lineno">   23</span>        sumaint2 += varInd[j];</div>
+<div class="line"><span class="lineno">   24</span>      }</div>
+<div class="line"><span class="lineno">   25</span>    }</div>
+<div class="line"><span class="lineno">   26</span>    sumaint += 0.5 * a[i] * (varInd[i] * varInd[i]) * ( 2.0 + std::sin(sumaint2));</div>
+<div class="line"><span class="lineno">   27</span>  }</div>
+<div class="line"><span class="lineno">   28</span> </div>
+<div class="line"><span class="lineno">   29</span>  <span class="keywordflow">return</span> std::exp(sumaint);</div>
+<div class="line"><span class="lineno">   30</span>}</div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="ae66f6b31b5ad750f1fe042a706a4e3d4" name="ae66f6b31b5ad750f1fe042a706a4e3d4"></a>
@@ -177,6 +197,17 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Devuelve 0 si funciona bien </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="MonteCarloNIOMP_8cpp_source.html#l00084">84</a> of file <a class="el" href="MonteCarloNIOMP_8cpp_source.html">MonteCarloNIOMP.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   84</span>           {</div>
+<div class="line"><span class="lineno">   85</span>  <span class="keywordtype">double</span> resultado = <a class="code hl_function" href="#a44f8ed69c83b70309a2d907d4729d9f4">monteCarlo</a>(0.0, 1.0, 100000000, <a class="code hl_function" href="MonteCarloNI_8cpp.html#a733d099da991d07d11db5198ae9763cb">funcInt</a>);</div>
+<div class="line"><span class="lineno">   86</span>  </div>
+<div class="line"><span class="lineno">   87</span>  std::cout &lt;&lt; <span class="stringliteral">&quot;El resultado de la integral es: &quot;</span> &lt;&lt; resultado &lt;&lt; std::endl;</div>
+<div class="line"><span class="lineno">   88</span> </div>
+<div class="line"><span class="lineno">   89</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">   90</span>}</div>
+<div class="ttc" id="aMonteCarloNIOMP_8cpp_html_a44f8ed69c83b70309a2d907d4729d9f4"><div class="ttname"><a href="#a44f8ed69c83b70309a2d907d4729d9f4">monteCarlo</a></div><div class="ttdeci">double monteCarlo(double limInf, double limSup, int numale, double(*func)(std::vector&lt; double &gt;))</div><div class="ttdoc">Implementa el método de Monte Carlo de punto medio para aproximar la integral multidimensional hacien...</div><div class="ttdef"><b>Definition</b> <a href="MonteCarloNIOMP_8cpp_source.html#l00042">MonteCarloNIOMP.cpp:42</a></div></div>
+<div class="ttc" id="aMonteCarloNI_8cpp_html_a733d099da991d07d11db5198ae9763cb"><div class="ttname"><a href="MonteCarloNI_8cpp.html#a733d099da991d07d11db5198ae9763cb">funcInt</a></div><div class="ttdeci">double funcInt(std::vector&lt; double &gt; varInd)</div><div class="ttdoc">Evalúa la función que se va a integrar en cinco dimensiones.</div><div class="ttdef"><b>Definition</b> <a href="MonteCarloNI_8cpp_source.html#l00014">MonteCarloNI.cpp:14</a></div></div>
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a44f8ed69c83b70309a2d907d4729d9f4" name="a44f8ed69c83b70309a2d907d4729d9f4"></a>
@@ -220,6 +251,41 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Es el resultado de la aproximación de la integral </dd></dl>
 
+<p class="definition">Definition at line <a class="el" href="MonteCarloNIOMP_8cpp_source.html#l00042">42</a> of file <a class="el" href="MonteCarloNIOMP_8cpp_source.html">MonteCarloNIOMP.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   42</span>                                                                                               {</div>
+<div class="line"><span class="lineno">   43</span> </div>
+<div class="line"><span class="lineno">   44</span>  <span class="keywordtype">double</span> suma = 0.0;</div>
+<div class="line"><span class="lineno">   45</span> </div>
+<div class="line"><span class="lineno">   46</span><span class="keywordtype">double</span> inicio = omp_get_wtime();</div>
+<div class="line"><span class="lineno">   47</span> </div>
+<div class="line"><span class="lineno">   48</span><span class="preprocessor">#pragma omp parallel reduction(+:suma) </span></div>
+<div class="line"><span class="lineno">   49</span>  {</div>
+<div class="line"><span class="lineno">   50</span>  std::random_device rd;</div>
+<div class="line"><span class="lineno">   51</span>  std::mt19937 mt(rd());</div>
+<div class="line"><span class="lineno">   52</span>  std::uniform_real_distribution&lt;double&gt; dist(limInf, limSup);</div>
+<div class="line"><span class="lineno">   53</span>  </div>
+<div class="line"><span class="lineno">   54</span>  std::vector&lt;double&gt; varInd(5);</div>
+<div class="line"><span class="lineno">   55</span> </div>
+<div class="line"><span class="lineno">   56</span><span class="preprocessor">  #pragma omp for</span></div>
+<div class="line"><span class="lineno">   57</span>  <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; numale; ++i) {</div>
+<div class="line"><span class="lineno">   58</span>    varInd[0] = dist(mt);</div>
+<div class="line"><span class="lineno">   59</span>    varInd[1] = dist(mt);</div>
+<div class="line"><span class="lineno">   60</span>    varInd[2] = dist(mt);</div>
+<div class="line"><span class="lineno">   61</span>    varInd[3] = dist(mt);</div>
+<div class="line"><span class="lineno">   62</span>    varInd[4] = dist(mt);</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span>    <span class="keywordtype">double</span> funcEvaluada = func(varInd);</div>
+<div class="line"><span class="lineno">   65</span> </div>
+<div class="line"><span class="lineno">   66</span>    suma += funcEvaluada;</div>
+<div class="line"><span class="lineno">   67</span>  }</div>
+<div class="line"><span class="lineno">   68</span>} </div>
+<div class="line"><span class="lineno">   69</span>    <span class="keywordtype">double</span> aproximación = ((limSup - limInf) * (limSup - limInf) * (limSup - limInf) * (limSup - limInf) * (limSup - limInf)) * (suma / numale);</div>
+<div class="line"><span class="lineno">   70</span>    <span class="keywordtype">double</span> <span class="keyword">final</span> = omp_get_wtime();</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>    std::cout&lt;&lt; <span class="stringliteral">&quot;El tiempo de ejecución es: &quot;</span> &lt;&lt; <span class="keyword">final</span> - inicio &lt;&lt; <span class="stringliteral">&quot;segundos&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><span class="lineno">   73</span>    <span class="keywordflow">return</span> aproximación;</div>
+<div class="line"><span class="lineno">   74</span>  }</div>
+</div><!-- fragment -->
 </div>
 </div>
 </div><!-- contents -->
