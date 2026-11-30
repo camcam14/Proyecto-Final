@@ -74,7 +74,9 @@ double inicio = omp_get_wtime();
   }
 
 /**
- * @brief Llama a la función que implementa Monte Carlo de punto medio e imprime el resultado de la aproximación
+ * @brief Llama a la función que implementa Monte Carlo de punto medio e imprime el resultado de la aproximación. Además, inicializa un región paralela en donde se dividirá el cálculo de la integral en varios hilos.
+ * @param inicio Comienza a contar el tiempo de la ejecución de la región paralelizada
+ * @param final Devuelve el tiempo final de la ejecución de la región paralelizada
  *
  * @return Devuelve 0 si funciona bien
  */
