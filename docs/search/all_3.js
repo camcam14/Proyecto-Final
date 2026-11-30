@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['final_0',['Proyecto-Final',['../index.html',1,'']]],
-  ['funcint_1',['funcInt',['../MonteCarloNI_8cpp.html#a733d099da991d07d11db5198ae9763cb',1,'funcInt(std::vector&lt; double &gt; varInd):&#160;MonteCarloNI.cpp'],['../MonteCarloNIOMP_8cpp.html#a733d099da991d07d11db5198ae9763cb',1,'funcInt(std::vector&lt; double &gt; varInd):&#160;MonteCarloNIOMP.cpp'],['../MonteCarloNIMPI_8cpp.html#a733d099da991d07d11db5198ae9763cb',1,'funcInt(std::vector&lt; double &gt; varInd):&#160;MonteCarloNIMPI.cpp'],['../escalabilidad1_8cpp.html#a21c3c065845214b25d84f1788dd8b6b6',1,'funcInt(const std::vector&lt; double &gt; &amp;varInd):&#160;escalabilidad1.cpp']]]
+  ['el_20método_20de_20monte_20carlo_0',['Integración mediante el método de Monte Carlo',['../index.html',1,'']]],
+  ['error_1',['Análisis del error',['../md_introducci_xC3_xB3n.html#autotoc_md2',1,'']]],
+  ['errores_2',['errores',['../namespacegrafica1.html#adb59c20ccb92ca56a24085c6b4077db7',1,'grafica1']]],
+  ['escalabilidad1_2ecpp_3',['escalabilidad1.cpp',['../escalabilidad1_8cpp.html',1,'']]]
 ];

@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['memoria_20compartida_0',['Memoria compartida',['../md_metodologia.html#autotoc_md3',1,'']]],
-  ['memoria_20distribuida_1',['Memoria distribuida',['../md_metodologia.html#autotoc_md2',1,'']]],
-  ['metodología_2',['Metodología',['../md_metodologia.html',1,'']]],
-  ['monte_20carlo_3',['Implementación de Monte Carlo',['../md_metodologia.html#autotoc_md1',1,'']]]
+  ['implementación_20de_20monte_20carlo_0',['Implementación de Monte Carlo',['../md_metodologia.html#autotoc_md5',1,'']]],
+  ['integración_20mediante_20el_20método_20de_20monte_20carlo_1',['Integración mediante el método de Monte Carlo',['../index.html',1,'']]],
+  ['integral_20utilizada_2',['Integral utilizada',['../md_introducci_xC3_xB3n.html#autotoc_md1',1,'']]],
+  ['introducción_3',['Introducción',['../md_introducci_xC3_xB3n.html',1,'']]]
 ];

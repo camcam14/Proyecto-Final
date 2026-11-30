@@ -17,6 +17,15 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -92,9 +101,9 @@ $(function(){initNavTree('md_metodologia.html','',''); });
   <div class="headertitle"><div class="title">Metodología </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md0"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md4"></a></p>
 <p>Para realizar la implementación del Método de Monte Carlo de la integral de cinco dimensiones, se hizo lo siguiente:</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Implementación de Monte Carlo</h1>
 <ol type="1">
 <li>Se establece el número de muestras aleatorias (N) y la dimensión del problema.</li>
@@ -105,11 +114,11 @@ Implementación de Monte Carlo</h1>
 <li>Se compara el resultado con el valor de referencia para analizar la precisión de la aproximación.</li>
 </ol>
 <p>Para ello, se hizo un código en C++ que implementa Monte Carlo del punto medio mediante tres funciones: la función que calcula y evalúa lo que se va a integrar, una función para implementar Monte Carlo de punto medio y una que establece el los limites, el N e imprime el resultado.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Memoria distribuida</h1>
 <p>Implementa el mismo código pero con los cambios necesarios para hacer el paralelismo.</p>
 <p>Ya que, MPI permite distribuir el cálculo entre varios procesos, que pueden ejecutarse en diferentes unidades de procesamiento. Cada proceso realiza una parte de las evaluaciones y posteriormente se combinan los resultados parciales mediante operaciones de comunicación colectiva.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Memoria compartida</h1>
 <p>Implementa el mismo código pero con los cambios necesarios para hacer el paralelismo.</p>
 <p>Ya que, OpenMP permite distribuir el trabajo entre varios hilos de ejecución dentro de un sistema de memoria compartida. En esta implementación, las evaluaciones de la función se distribuyen entre los hilos, permitiendo realizar múltiples cálculos simultáneamente. </p>

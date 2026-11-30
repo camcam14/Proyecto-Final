@@ -25,12 +25,15 @@
 var NAVTREE =
 [
   [ "Integración mediante el método de Monte Carlo", "index.html", [
-    [ "Proyecto-Final", "index.html", "index" ],
-    [ "index", "md_index.html", null ],
+    [ "Introducción", "md_introducci_xC3_xB3n.html", [
+      [ "Integral utilizada", "md_introducci_xC3_xB3n.html#autotoc_md1", null ],
+      [ "Análisis del error", "md_introducci_xC3_xB3n.html#autotoc_md2", null ],
+      [ "Desarrollo del proyecto", "md_introducci_xC3_xB3n.html#autotoc_md3", null ]
+    ] ],
     [ "Metodología", "md_metodologia.html", [
-      [ "Implementación de Monte Carlo", "md_metodologia.html#autotoc_md1", null ],
-      [ "Memoria distribuida", "md_metodologia.html#autotoc_md2", null ],
-      [ "Memoria compartida", "md_metodologia.html#autotoc_md3", null ]
+      [ "Implementación de Monte Carlo", "md_metodologia.html#autotoc_md5", null ],
+      [ "Memoria distribuida", "md_metodologia.html#autotoc_md6", null ],
+      [ "Memoria compartida", "md_metodologia.html#autotoc_md7", null ]
     ] ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
