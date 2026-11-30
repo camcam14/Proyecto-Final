@@ -4,6 +4,13 @@
 #include <random>
 #include <fstream>
 
+/**
+ * @brief Evalúa la función que se va a integrar en cinco dimensiones
+ *
+ * @param varInd Es un vector que tiene las variables independientes 
+ *
+ * @return El resultado evaluado de la función que se va a integrar
+ */
 
 double funcInt(const std::vector<double>& varInd) {
   double sumaint = 0.0;
@@ -21,6 +28,16 @@ double funcInt(const std::vector<double>& varInd) {
   
   return std::exp(sumaint);
 }
+
+/**
+ * @brief Implementa el método de Monte Carlo de punto medio para aproximar la integral multidimensional. Lo hace generando números pseudoaleatorios.
+ *
+ * @param limInf Es el límite inferior de la integral
+ * @param limSup Es el límite superior de la integral
+ * @param numale Es la cantidad de números pseudoaleatorios
+ * @param func Es un puntero que apunta a la función en la que se definió lo que se va a integrar
+ * @return Es el resultado de la aproximación de la integral
+ */
 
 double monteCarlo(double limInf, double limSup, long long numale, double (func)(const std::vector<double>&), std::mt19937& mt) {
   std::uniform_real_distribution<double> dist(limInf, limSup);
@@ -42,6 +59,12 @@ double monteCarlo(double limInf, double limSup, long long numale, double (func)(
 
     return aproximacion;
 }
+
+/**
+ * @brief Llama a la función que implementa Monte Carlo de punto medio para distintas cantidades de números pseudaleatorios (N), calcula el error relativo respecto al valor de referencia y guarda los resultados en un archivo csv.
+ *
+ * @return Devuelve 0 si funciona bien
+ */
 
 int main() {
   double referencia = 2.923651;

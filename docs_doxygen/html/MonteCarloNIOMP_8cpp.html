@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">Integración mediante el método de Monte Carlo
    </div>
-   <div id="projectbrief">Implementación de Monte Carlo para una integral multidimensional y paralelización en memoria distribuida y compartida</div>
+   <div id="projectbrief">Implementación de Monte Carlo del punto medio para una integral multidimensional y paralelización en memoria distribuida y compartida</div>
   </td>
  </tr>
  </tbody>
@@ -119,8 +119,11 @@ Include dependency graph for MonteCarloNIOMP.cpp:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a733d099da991d07d11db5198ae9763cb" id="r_a733d099da991d07d11db5198ae9763cb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a733d099da991d07d11db5198ae9763cb">funcInt</a> (std::vector&lt; double &gt; varInd)</td></tr>
+<tr class="memdesc:a733d099da991d07d11db5198ae9763cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evalúa la función que se va a integrar en cinco dimensiones.  <br /></td></tr>
 <tr class="memitem:a44f8ed69c83b70309a2d907d4729d9f4" id="r_a44f8ed69c83b70309a2d907d4729d9f4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44f8ed69c83b70309a2d907d4729d9f4">monteCarlo</a> (double limInf, double limSup, int numale, double(*func)(std::vector&lt; double &gt;))</td></tr>
+<tr class="memdesc:a44f8ed69c83b70309a2d907d4729d9f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Implementa el método de Monte Carlo de punto medio para aproximar la integral multidimensional haciendo uso de paralelización con OMP.  <br /></td></tr>
 <tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
+<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Llama a la función que implementa Monte Carlo de punto medio e imprime el resultado de la aproximación. Además, inicializa un región paralela en donde se dividirá el cálculo de la integral en varios hilos.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a733d099da991d07d11db5198ae9763cb" name="a733d099da991d07d11db5198ae9763cb"></a>
@@ -138,6 +141,15 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Evalúa la función que se va a integrar en cinco dimensiones. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">varInd</td><td>Es un vector que tiene las variables independientes</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>El resultado evaluado de la función que se va a integrar </dd></dl>
+
 </div>
 </div>
 <a id="ae66f6b31b5ad750f1fe042a706a4e3d4" name="ae66f6b31b5ad750f1fe042a706a4e3d4"></a>
@@ -154,6 +166,16 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Llama a la función que implementa Monte Carlo de punto medio e imprime el resultado de la aproximación. Además, inicializa un región paralela en donde se dividirá el cálculo de la integral en varios hilos. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inicio</td><td>Comienza a contar el tiempo de la ejecución de la región paralelizada </td></tr>
+    <tr><td class="paramname">final</td><td>Devuelve el tiempo final de la ejecución de la región paralelizada</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Devuelve 0 si funciona bien </dd></dl>
 
 </div>
 </div>
@@ -185,6 +207,18 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Implementa el método de Monte Carlo de punto medio para aproximar la integral multidimensional haciendo uso de paralelización con OMP. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">limInf</td><td>Es el límite inferior de la integral </td></tr>
+    <tr><td class="paramname">limSup</td><td>Es el límite superior de la integral </td></tr>
+    <tr><td class="paramname">numale</td><td>Es la cantidad de números pseudoaleatorios </td></tr>
+    <tr><td class="paramname">func</td><td>Es un puntero que apunta a la función en la que se definió lo que se va a integrar </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Es el resultado de la aproximación de la integral </dd></dl>
 
 </div>
 </div>

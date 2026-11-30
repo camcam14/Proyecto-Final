@@ -37,13 +37,12 @@ double funcInt(std::vector<double> varInd) {
  * @param numale Es la cantidad de números pseudoaleatorios
  * @param func Es un puntero que apunta a la función en la que se definió lo que se va a integrar
  * @param rank Es el identificador del proceso actual
- * size es la cantidad total de procesos disponibles
+ * @param size es la cantidad total de procesos disponibles
  * @return Es el resultado de la aproximación de la integral
  */
 
 
-double monteCarlo(double limInf, double limSup, int numale,
-                 double (*func)(std::vector<double>), int rank, int size) {
+double monteCarlo(double limInf, double limSup, int numale, double (*func)(std::vector<double>), int rank, int size) {
 
   double suma = 0.0;
   int numaleLocal = numale / size;

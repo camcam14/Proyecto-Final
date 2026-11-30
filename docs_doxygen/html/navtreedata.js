@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "Integración mediante el método de Monte Carlo", "index.html", [
-    [ "Proyecto-Final", "md_README.html", null ],
+    [ "Proyecto-Final", "index.html", "index" ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
@@ -45,7 +45,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"MonteCarlo2MPI_8cpp.html"
+"MonteCarloNIMPI_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

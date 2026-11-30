@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 
+"""
+@file grafica1.py
+@brief Genera la gráfica del error de Monte Carlo en función de N. Para hacerlo lee el archivo csv y utiliza una escala logarítmica.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 
