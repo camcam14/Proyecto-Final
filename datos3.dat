@@ -1,0 +1,28 @@
+# Datos: <hilos> <tiempo_segundos>
+$DATOS << EOD
+1   68.954
+2   37.937
+4   28.032
+8   16.924
+12  17.691
+EOD
+
+T1 = 68.954
+
+set terminal pngcairo size 620,560 enhanced font 'Arial,11'
+set output 'speedup_estilo_azul.png'
+
+set title "Aceleración (Speedup) vs Hilos" font ",13"
+set xlabel "Número de Hilos"
+set ylabel "Speedup (S = T_{1} / T_{N})"
+
+set xrange [1:12]
+set yrange [0:8]
+set xtics 1
+set ytics 2
+
+set grid lc rgb "#d3d3d3" lw 1
+set key top left box lc rgb "#cccccc" opaque
+
+plot $DATOS using 1:(T1 / $2) with linespoints lw 2.2 pt 7 ps 1.5 lc rgb "#1e88e5" title "Speedup empírico", \
+     x with lines dt 2 lw 1.6 lc rgb "#d81b60" title "Speedup ideal"
